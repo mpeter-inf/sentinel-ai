@@ -1,0 +1,2 @@
+import {test,expect} from '@playwright/test';
+test('real overview and history',async({page})=>{await page.goto('/');await expect(page.getByRole('heading',{name:'Security overview'})).toBeVisible();await expect(page.getByRole('heading',{name:'ready',exact:true})).toBeVisible();await page.getByRole('link',{name:'History'}).click();await expect(page.getByRole('heading',{name:'Investigation history'})).toBeVisible();await expect(page.getByRole('status')).toHaveCount(0);await expect(page.getByRole('alert')).toHaveCount(0)});
