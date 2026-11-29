@@ -1,0 +1,51 @@
+[
+  {
+    "scenario_id": "auth-burst",
+    "classification": "suspicious",
+    "event_ids": [
+      "426b4386-3c94-56d4-9bba-b452bf094511",
+      "11a2d363-759d-5bf8-921e-cb28149ab9b4",
+      "8962123b-6bc8-567d-aea0-c573831c59ab",
+      "5048a60e-73ea-5b65-961b-10a90042009c",
+      "3453bdec-6044-5365-8cec-93a71a9066cf",
+      "fcbc2e34-7aaa-572e-9811-322aa36b08fa",
+      "1cc819ce-65fa-5a46-8b3c-6e64b2de2fe4"
+    ]
+  },
+  {
+    "scenario_id": "typing-errors",
+    "classification": "likely_benign",
+    "event_ids": [
+      "d9c93407-97d1-5885-ad6e-a698a14084c0",
+      "4d01e040-3c92-5f72-9d33-ff23bb12eb42",
+      "381a6415-7c3b-5a6b-b016-bff585c3e3d2"
+    ]
+  },
+  {
+    "scenario_id": "network-anomaly",
+    "classification": "suspicious",
+    "event_ids": [
+      "39152151-9839-5843-9726-cbf691412501",
+      "f803464d-072c-51c3-9ec4-216b38fdc209",
+      "45bcb3b9-0693-5875-901a-5b68b7be72f8",
+      "5a067d64-857e-5274-b65d-84033d3c3cca",
+      "4e4d0a29-b1ef-54e3-b526-783ab0270b42"
+    ]
+  },
+  {
+    "scenario_id": "maintenance",
+    "classification": "likely_benign",
+    "event_ids": [
+      "8e19024c-f43d-5031-9386-c7d11a060926",
+      "665692ef-7ecb-56ef-8cc8-c224a3b08547",
+      "ffa178e2-62e9-5cf7-98df-7fc626faf36f"
+    ]
+  },
+  {
+    "scenario_id": "missing-context",
+    "classification": "inconclusive",
+    "event_ids": [
+      "da99db59-75f3-5b6b-bef9-044048a100ac"
+    ]
+  }
+]
