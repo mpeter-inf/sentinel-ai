@@ -1,15 +1,48 @@
 services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: sentinel
+      POSTGRES_USER: sentinel
+      POSTGRES_PASSWORD: ${SENTINEL_DB_PASSWORD:?Set SENTINEL_DB_PASSWORD}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -U sentinel -d sentinel"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  migrate:
+    build: .
+    environment:
+      SENTINEL_DATABASE_URL: postgresql+psycopg://sentinel:${SENTINEL_DB_PASSWORD}@db:5432/sentinel
+    depends_on:
+      db:
+        condition: service_healthy
+    command: [alembic, upgrade, head]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
   api:
     build: .
+    environment:
+      SENTINEL_DATABASE_URL: postgresql+psycopg://sentinel:${SENTINEL_DB_PASSWORD}@db:5432/sentinel
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
     ports:
       - "127.0.0.1:8000:8000"
     read_only: true
-    tmpfs:
-      - /tmp
+    tmpfs: [/tmp]
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     healthcheck:
-      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
-      interval: 15s
-      timeout: 5s
-      retries: 3
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=5)"]
+      interval: 5s
+      timeout: 6s
+      retries: 20
+volumes:
+  pgdata:
