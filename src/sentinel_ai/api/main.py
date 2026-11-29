@@ -4,6 +4,7 @@ from pydantic import BaseModel
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
+from sentinel_ai.agent_api import router as investigation_router
 from sentinel_ai.api.events import router
 from sentinel_ai.db import engine
 
@@ -15,6 +16,7 @@ class HealthResponse(BaseModel):
 
 app = FastAPI(title="SentinelAI", version="0.1.0")
 app.include_router(router)
+app.include_router(investigation_router)
 
 
 @app.get("/health", response_model=HealthResponse)
