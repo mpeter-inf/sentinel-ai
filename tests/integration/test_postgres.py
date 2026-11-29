@@ -13,7 +13,8 @@ pytestmark = pytest.mark.integration
 
 
 def test_postgres_roundtrip(tmp_path: Path) -> None:
-    assert os.environ.get("SENTINEL_DATABASE_URL"), "Set test database URL"
+    if not os.environ.get("SENTINEL_DATABASE_URL"):
+        pytest.fail("Set test database URL", pytrace=False)
     generate(tmp_path)
     payload = json.loads((tmp_path / "events.jsonl").read_text().splitlines()[0])
     payload["event_id"] = str(uuid4())

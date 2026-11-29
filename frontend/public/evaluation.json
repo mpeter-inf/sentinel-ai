@@ -1,0 +1,32 @@
+[
+  {
+    "scenario": "auth-burst",
+    "expected": "suspicious",
+    "baseline": "suspicious",
+    "agent": "suspicious"
+  },
+  {
+    "scenario": "typing-errors",
+    "expected": "likely_benign",
+    "baseline": "likely_benign",
+    "agent": "likely_benign"
+  },
+  {
+    "scenario": "network-anomaly",
+    "expected": "suspicious",
+    "baseline": "suspicious",
+    "agent": "suspicious"
+  },
+  {
+    "scenario": "maintenance",
+    "expected": "likely_benign",
+    "baseline": "likely_benign",
+    "agent": "likely_benign"
+  },
+  {
+    "scenario": "missing-context",
+    "expected": "inconclusive",
+    "baseline": "inconclusive",
+    "agent": "inconclusive"
+  }
+]
